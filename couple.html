@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craft Prompt - Your Creative Spark</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #2D6A9F;
+            --accent-color: #F5A623;
+            --text-color: #333;
+            --bg-color: #F8F9FA;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-top: 10px;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .about-us-content,
+        .benefits-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .about-text {
+            flex: 1 1 500px;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .about-text ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .about-text ul li {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234A90E2'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z'/%3E%3C/svg%3E") no-repeat left center;
+            background-size: 20px;
+            padding-left: 30px;
+            margin-bottom: 10px;
+        }
+
+        .benefit-card {
+            flex: 1 1 300px;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .benefit-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .benefit-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* --- GALLERY LAYOUT (MODIFIED) --- */
+        .gallery {
+            display: flex;
+            /* Change to flexbox for vertical stacking */
+            flex-direction: column;
+            /* Stack items vertically */
+            align-items: center;
+            /* Center cards horizontally */
+            gap: 40px;
+            /* Increase gap for better spacing */
+        }
+
+        .image-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            max-width: 400px;
+            /* Add a max-width to control card size */
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .image-card img {
+            width: 100%;
+            /* Make image responsive within its card */
+            height: auto;
+            /* Allow height to adjust automatically */
+            object-fit: cover;
+        }
+
+        .image-card-content {
+            padding: 20px;
+        }
+
+        .image-card-content h5 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .feedback-form-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback-form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--text-color);
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-us-content,
+            .benefits-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Craft Prompt</h1>
+            <p>Your Creative Spark</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="section image-gallery">
+            <div class="container">
+                <h2 class="section-title">Examples Generated with Our Prompts</h2>
+                <div class="gallery">
+                    <div class="image-card">
+                        <img src="resources/coupleimage1.png" alt="Person in a cafe with a tablet">
+                        <div class="image-card-content">
+                            <h5> Tranding photo </h5>
+                            <p><strong>Prompt:</strong>Generate image like , it is a beautifully intimate and romantic
+                                portrait of a couple dressed in traditional Indian celebratory wear, likely at their
+                                wedding
+                                or engagement. The woman, on the left, is radiant in a light pink embroidered lehenga
+                                and is
+                                looking up at her partner with a wide, joyful smile, showcasing the henna on her hands.
+                                The man,
+                                on the right, is gently embracing her while wearing a coordinating dusty rose sherwani,
+                                returning
+                                her affectionate gaze. The photograph uses soft, warm lighting and a blurred background
+                                to
+                                emphasize their tender expressions and deep connection, highlighting the elegant and
+                                festive
+                                atmosphere.</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="resources/coupleimage2.png" alt="Hand sketching on a tablet">
+                        <div class="image-card-content">
+                            <h5>Tranding Couple Photo</h5>
+                            <p><strong>Prompt:</strong>Generate a image like , it is romantic nighttime portrait
+                                featuring a couple sitting close together under a massive, glowing full moon. The man on
+                                the left is smiling warmly at the woman, who is covering her face with her hands,
+                                perhaps laughing or being shy. They are sitting barefoot on the ground; he is wearing a
+                                dark shirt and ripped jeans, and she is in a flowing pink dress with gold accents. The
+                                atmospheric lighting, enhanced by soft bokeh lights in the blurred background, creates
+                                an intimate and deeply joyful scene.</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="resources/coupleimage3.png" alt="Abstract digital network">
+                        <div class="image-card-content">
+                            <h5>Tranding Couple Photo</h5>
+                            <p><strong>Prompt:</strong>Generate image like, this warm and festive image captures a
+                                romantic proposal or gift exchange between a couple, likely in an Indian cultural
+                                context, perhaps during the Diwali season given the decorations. The woman, dressed in a
+                                beautiful teal and red traditional outfit with gold embroidery and jewelry, sits on a
+                                plush couch, smiling brightly at the camera. Standing behind her, the man, wearing a
+                                cream-colored bandhgala suit, is also smiling and holding out a small, open ring box
+                                towards her. The background features a brick wall, shelves with books and decor, and is
+                                adorned with strings of fairy lights and marigold garlands, creating a cozy and joyous
+                                atmosphere with a warm, golden glow.</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="resources/coupleimage4.png" alt="Minimalist desk setup">
+                        <div class="image-card-content">
+                            <h5>Tranding Couple Photo</h5>
+                            <p><strong>Prompt:</strong>Generate image like that intimate portrait features an Indian
+                                couple on their wedding day, dressed in traditional attire. The bride is radiant in a
+                                heavily embroidered pink lehenga and intricate gold jewelry, while the groom is elegant
+                                in a white sherwani and turban. They stand close together, sharing a tender, soft smile,
+                                with the groom gently holding the bride's hand, against a backdrop of sheer white
+                                curtains, creating a softly lit, loving scene.</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="resources/coupleimage5.png" alt="Minimalist desk setup">
+                        <div class="image-card-content">
+                            <h5>Tranding Couple Photo</h5>
+                            <p><strong>Prompt:</strong>Generate this image like , this is a formal portrait of a South
+                                Asian couple dressed in traditional attire, likely taken indoors in a setting with a
+                                modern, decorative wall panel. The woman is seated, wearing an ornately embroidered
+                                lavender or blush pink lehenga with a draped dupatta, while the man stands beside her,
+                                wearing a dark purple chikankari kurta over white churidar trousers and black footwear.
+                                They both gaze directly at the camera, projecting a composed and elegant demeanor.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="section about-us">
+            <div class="container">
+                <h2 class="section-title">About Our Company</h2>
+                <div class="about-us-content">
+                    <div class="about-text">
+                        <h3>Empowering Creativity Through Prompts</h3>
+                        <p>Craft Prompt is an innovative company dedicated to sparking creativity. We specialize in
+                            creating high-quality, targeted content prompts for a wide range of industries, helping
+                            professionals and enthusiasts alike overcome creative blocks and produce exceptional work.
+                        </p>
+                        <p>Our mission is to provide the tools you need to turn ideas into reality. Whether you're a
+                            writer, marketer, designer, or content creator, our prompts are designed to get your
+                            creative juices flowing and drive tangible results.</p>
+                        <ul>
+                            <li>Overcome creative blocks</li>
+                            <li>Generate fresh, unique ideas</li>
+                            <li>Boost productivity and efficiency</li>
+                            <li>Tailored for various industries</li>
+                            <li>Access to an ever-growing library</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section benefits">
+            <div class="container">
+                <h2 class="section-title">Key Benefits</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <i>💡</i>
+                        <h4>Idea Generation</h4>
+                        <p>Our prompts are designed to generate new, unique ideas quickly and efficiently, so you never
+                            get stuck.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i>🚀</i>
+                        <h4>Productivity Boost</h4>
+                        <p>Stop staring at a blank page. Our prompts provide a starting point, helping you jump-start
+                            your work immediately.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i>🎯</i>
+                        <h4>Targeted Content</h4>
+                        <p>We offer prompts tailored to specific niches and industries, ensuring your content is
+                            relevant and effective.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Craft Prompt. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

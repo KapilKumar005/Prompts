@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craft Prompt - Your Creative Spark</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4A90E2;
+      --secondary-color: #2D6A9F;
+      --accent-color: #F5A623;
+      --text-color: #333;
+      --bg-color: #F8F9FA;
+      --card-bg: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--card-bg);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--text-color);
+      transition: color 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--primary-color); }
+
+    /* MOBILE NAV */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: var(--card-bg);
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; color: var(--primary-color); }
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding: 40px 0;
+      background-color: var(--primary-color);
+      color: white;
+    }
+    .header h1 { font-size: 3rem; font-weight: 700; }
+    .header p { font-size: 1.2rem; margin-top: 10px; }
+
+    /* SECTIONS */
+    .section { padding: 60px 0; }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background-color: var(--accent-color);
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .image-card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .image-card:hover { transform: translateY(-10px); }
+    .image-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: contain;
+    }
+    .image-card-content { padding: 20px; }
+    .image-card-content h5 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--secondary-color);
+    }
+
+    /* ABOUT */
+    .about-us-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .about-text {
+      flex: 1 1 500px;
+      background-color: var(--card-bg);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    .about-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: var(--secondary-color);
+    }
+    .about-text ul { list-style: none; margin-top: 15px; }
+    .about-text ul li {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%234A90E2' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17L4.83 12 3.41 13.41 9 19l12-12-1.41-1.41z'/%3E%3C/svg%3E") no-repeat left center;
+      background-size: 20px;
+      padding-left: 30px;
+      margin-bottom: 10px;
+    }
+
+    /* BENEFITS */
+    .benefits-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .benefit-card {
+      flex: 1 1 300px;
+      background-color: var(--card-bg);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    .benefit-card i {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+    }
+    .benefit-card h4 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--secondary-color);
+    }
+
+    /* FEEDBACK FORM */
+    .feedback-form-container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .feedback-form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .submit-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .submit-btn:hover { background-color: var(--secondary-color); }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background-color: var(--text-color);
+      color: white;
+      margin-top: 40px;
+    }
+    .social-links {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .social-links a {
+      color: white;
+      font-size: 1.5rem;
+      transition: color 0.3s ease;
+    }
+    .social-links a:hover { color: var(--accent-color); }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header h1 { font-size: 2.5rem; }
+      .header p { font-size: 1rem; }
+      .section-title { font-size: 2rem; }
+      .about-us-content, .benefits-grid { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+   <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <h1>Craft Prompt</h1>
+      <p>Your Creative Spark</p>
+    </div>
+  </header>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Craft Prompt</a>
+      <span class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+        <i class="fas fa-bars"></i>
+      </span>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#feedback">Feedback</a>
+      </div>
+    </div>
+  </nav>
+
+ 
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- Gallery Section -->
+    <section id="gallery" class="section image-gallery">
+      <div class="container">
+        <h2 class="section-title">Examples Generated with Our Prompts</h2>
+        <div class="gallery">
+          <div class="image-card">
+            <a href="sari.html"><img src="resources/image1.png" alt="Saree"></a>
+            <div class="image-card-content">
+              <h5>Trending Saree Prompt</h5>
+              <p><strong>Prompt:</strong> Use this trending prompt to make your photo like this. "Craft Prompt" logo...</p>
+            </div>
+          </div>
+          <div class="image-card">
+            <a href="boys.html"><img src="resources/boyimage1.png" alt="Boy"></a>
+            <div class="image-card-content">
+              <h5>Boys Trending Prompts</h5>
+              <p><strong>Prompt:</strong> Use this trending prompt to make your photo like this. "Craft Prompt" logo...</p>
+            </div>
+          </div>
+          <div class="image-card">
+            <a href="couple.html"><img src="resources/coupleimage1.png" alt="Couple"></a>
+            <div class="image-card-content">
+              <h5>Trending Couple Photos</h5>
+              <p><strong>Prompt:</strong> Use this trending prompt to make your photo like this. "Craft Prompt"</p>
+            </div>
+          </div>
+         
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-us">
+      <div class="container">
+        <h2 class="section-title">About Our Company</h2>
+        <div class="about-us-content">
+          <div class="about-text">
+            <h3>Empowering Creativity Through Prompts</h3>
+            <p>Craft Prompt is an innovative company dedicated to sparking creativity. We specialize in creating high-quality, targeted content prompts for a wide range of industries, helping professionals and enthusiasts alike overcome creative blocks and produce exceptional work.</p>
+            <p>Our mission is to provide the tools you need to turn ideas into reality. Whether you're a writer, marketer, designer, or content creator, our prompts are designed to get your creative juices flowing and drive tangible results.</p>
+            <ul>
+              <li>Overcome creative blocks</li>
+              <li>Generate fresh, unique ideas</li>
+              <li>Boost productivity and efficiency</li>
+              <li>Tailored for various industries</li>
+              <li>Access to an ever-growing library</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="section benefits">
+      <div class="container">
+        <h2 class="section-title">Key Benefits</h2>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <i class="fas fa-lightbulb"></i>
+            <h4>Idea Generation</h4>
+            <p>Our prompts are designed to generate new, unique ideas quickly and efficiently, so you never get stuck.</p>
+          </div>
+          <div class="benefit-card">
+            <i class="fas fa-rocket"></i>
+            <h4>Productivity Boost</h4>
+            <p>Stop staring at a blank page. Our prompts provide a starting point, helping you jump-start your work immediately.</p>
+          </div>
+          <div class="benefit-card">
+            <i class="fas fa-bullseye"></i>
+            <h4>Targeted Content</h4>
+            <p>We offer prompts tailored to specific niches and industries, ensuring your content is relevant and effective.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="section feedback">
+      <div class="container">
+        <h2 class="section-title">Share Your Feedback</h2>
+        <div class="feedback-form-container">
+          <form action="#" method="POST">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="feedback">Your Feedback</label>
+              <textarea id="feedback" name="feedback" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Craft Prompt. All Rights Reserved.</p>
+      <div class="social-links">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

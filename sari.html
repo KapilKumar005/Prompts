@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craft Prompt - Your Creative Spark</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #2D6A9F;
+            --accent-color: #F5A623;
+            --text-color: #333;
+            --bg-color: #F8F9FA;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-top: 10px;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .about-us-content,
+        .benefits-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .about-text {
+            flex: 1 1 500px;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .about-text ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .about-text ul li {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234A90E2'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z'/%3E%3C/svg%3E") no-repeat left center;
+            background-size: 20px;
+            padding-left: 30px;
+            margin-bottom: 10px;
+        }
+
+        .benefit-card {
+            flex: 1 1 300px;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .benefit-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .benefit-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* --- GALLERY LAYOUT (MODIFIED) --- */
+        .gallery {
+            display: flex;
+            /* Change to flexbox for vertical stacking */
+            flex-direction: column;
+            /* Stack items vertically */
+            align-items: center;
+            /* Center cards horizontally */
+            gap: 40px;
+            /* Increase gap for better spacing */
+        }
+
+        .image-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            max-width: 400px;
+            /* Add a max-width to control card size */
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .image-card img {
+            width: 100%;
+            /* Make image responsive within its card */
+            height: auto;
+            /* Allow height to adjust automatically */
+            object-fit: cover;
+        }
+
+        .image-card-content {
+            padding: 20px;
+        }
+
+        .image-card-content h5 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .feedback-form-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback-form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--text-color);
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-us-content,
+            .benefits-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Craft Prompt</h1>
+            <p>Your Creative Spark</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="section image-gallery">
+            <div class="container">
+                <h2 class="section-title">Examples Generated with Our Prompts</h2>
+                <div class="gallery">
+                    <div class="image-card">
+                        <img src="resources/image1.png" alt="Person in a cafe with a tablet">
+                        <div class="image-card-content">
+                            <h5> Bollywood Heroine </h5>
+                            <p><strong>Prompt:</strong>Transform the subject into a classic Bollywood heroine in a
+                                flowing red chiffon saree, hair styled in soft waves.
+                                Background should be warm-toned, minimalist, with glowing sunset light giving a romantic
+                                and dramatic mood.”</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="resources/image2.png" alt="Hand sketching on a tablet">
+                        <div class="image-card-content">
+                            <h5>Retro Vintage Grainy</h5>
+                            <p><strong>Prompt:</strong>Convert this person into a retro vintage grainy but bright image,
+                                black party-wear saree, 90s film aesthetic. She is standing against a solid, deep wall
+                                with dramatic shadows and contrast, creating a mysterious and artistic atmosphere. The
+                                environment feels windy and romanticised. Lighting is warm, with golden sunset tones
+                                evoking golden hour glow.
+                                The background is minimalist and slightly textured. Her expression is moody, calm, yet
+                                subtly happy and introspective.</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="resources/image4.png" alt="Abstract digital network">
+                        <div class="image-card-content">
+                            <h5>Retro Vintage Grainy</h5>
+                            <p><strong>Prompt:</strong>Create a retro, vintage-inspired image—grainy yet bright—based on the uploaded picture. The girl should be draped in a perfect purple chiffon, Pinterest-style aesthetic saree. The vibe must capture the essence of a '90s movie 'baddie,' with dark brown, silky hair and a small flower tucked visibly into her hair, enhanced by a windy, romantic atmosphere. She is standing against an old wooden door, where deep shadows and dramatic contrasts add mystery and artistry to the scene,
+                                 creating a moody yet enchanting cinematic effect. Her pose should suggest that she is adjusting her hair.</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="resources/image5.png" alt="Minimalist desk setup">
+                        <div class="image-card-content">
+                            <h5>Creative Spark</h5>
+                            <p><strong>Prompt:</strong>A cinematic, old 90s Bollywood-inspired aesthetic portrait of a
+                                mysterious woman standing on a rainy road, holding an open umbrella above her to shield
+                                from the drizzle. She has long, silky, jet-black hair slightly blowing with the wind,
+                                giving her a bold and alluring aura. Dressed in a blue saree with shiny black bangles
+                                and long silver earrings catching the dim light, she embodies the essence of a
+                                dark-haired 90s baddie. She glances back halfway over her shoulder, her expression
+                                subtle yet magnetic, as though caught in a moment of secret romance. The umbrella casts
+                                soft shadows on her face while the rain sparkles in the background. The atmosphere is
+                                windy and moody, with deep shadows, dramatic contrasts, and cinematic highlights that
+                                enhance mystery and artistry. The entire frame has a nostalgic,
+                                enchanting, old-film feel with soft film grain, faded tones, and a touch of vintage
+                                Bollywood romance</p>
+                        </div>
+                    </div>
+                     <div class="image-card">
+                        <img src="resources/image6.png" alt="Minimalist desk setup">
+                        <div class="image-card-content">
+                            <h5>Creative Spark</h5>
+                            <p><strong>Prompt:</strong>A cinematic, old Bollywood-inspired aesthetic portrait of a young woman standing in the middle of an empty road at night with lights and little drizzle, soft raindrops falling around her. She is wearing a graceful black saree that clings wetly to her frame, paired with shiny black bangles on her wrists and long silver earrings that glisten in the soft light. Her hair and saree are drenched, flowing naturally in the rain. The woman’s head is tilted slightly upward, her eyes gently closed, and a peaceful, radiant smile on her face as she lifts her arms halfway, embracing the rain with joy and serenity. The background is blurred with a misty, cinematic feel — raindrops catching the light, giving a dreamy, timeless aura. Shot in warm 
+                                vintage tones with soft film grain, faded colours, and an old Bollywood aesthetic, evoking nostalgia and poetic romance.</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="resources/image7.png" alt="Minimalist desk setup">
+                        <div class="image-card-content">
+                            <h5>Creative Spark</h5>
+                            <p><strong>Prompt:</strong>Create a retro vintage grainy but bright image of the reference picture but draped in a perfect an elegant royal blue silk saree with golden motifs and a golden border, in Pinteresty aesthetic retro saree. It must feel like a 90s movie brown hair baddie with a small flower tucked visibly into her curls and romanticising windy environment. The girl is standing against a solid wall deep shadows and contrast drama, creating a mysterious and artistic atmosphere where the lighting is warm witha golden tones of evoking a sunset or golden hour glow. The background is minimalist 
+                                and slightly textured the expression on her face is moody, calm yet happy and introspective.</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="resources/image8.png" alt="Minimalist desk setup">
+                        <div class="image-card-content">
+                            <h5>Creative Spark</h5>
+                            <p><strong>Prompt:</strong>Transform the subject into a classic Bollywood heroine in a flowing red chiffon saree, hair styled in soft waves. 
+                                Background should be warm-toned, minimalist, with glowing sunset light giving a romantic and dramatic mood.</p>
+                        </div>
+                    </div>
+                     <div class="image-card">
+                        <img src="resources/image9.png" alt="Minimalist desk setup">
+                        <div class="image-card-content">
+                            <h5>Creative Spark</h5>
+                            <p><strong>Prompt:</strong>Reimagine this photo in a retro, grainy yet bright style. The subject wears a purple chiffon saree with a playful, moody vibe.
+                                 She stands in front of an old wooden door as wind blows through her hair, evoking a 90s cinematic scene</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="resources/image10.png" alt="Minimalist desk setup">
+                        <div class="image-card-content">
+                            <h5>Creative Spark</h5>
+                            <p><strong>Prompt:</strong>Create a vintage pastel saree look — soft pink drape, hair tied in a bun, minimal jewellery. She is seated on 
+                                the grass at a dreamy outdoor picnic scene, captured in soft film grain with a romantic glow.”</p>
+                        </div>
+                    </div>
+                     <div class="image-card">
+                        <img src="resources/image11.png" alt="Minimalist desk setup">
+                        <div class="image-card-content">
+                            <h5>Creative Spark</h5>
+                            <p><strong>Prompt:</strong>Convert this person into a retro vintage grainy but bright image, black party-wear saree, 90s film aesthetic. She is standing against a solid, deep wall with dramatic shadows and contrast, creating a mysterious and artistic atmosphere.
+                                 The environment feels windy and romanticised. Lighting is warm, with golden sunset tones evoking golden hour glow. The background is minimalist and slightly textured. Her expression is moody, calm, yet subtly happy and introspective.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section about-us">
+            <div class="container">
+                <h2 class="section-title">About Our Company</h2>
+                <div class="about-us-content">
+                    <div class="about-text">
+                        <h3>Empowering Creativity Through Prompts</h3>
+                        <p>Craft Prompt is an innovative company dedicated to sparking creativity. We specialize in
+                            creating high-quality, targeted content prompts for a wide range of industries, helping
+                            professionals and enthusiasts alike overcome creative blocks and produce exceptional work.
+                        </p>
+                        <p>Our mission is to provide the tools you need to turn ideas into reality. Whether you're a
+                            writer, marketer, designer, or content creator, our prompts are designed to get your
+                            creative juices flowing and drive tangible results.</p>
+                        <ul>
+                            <li>Overcome creative blocks</li>
+                            <li>Generate fresh, unique ideas</li>
+                            <li>Boost productivity and efficiency</li>
+                            <li>Tailored for various industries</li>
+                            <li>Access to an ever-growing library</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+
+        
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Craft Prompt. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+
+</body>
+
+</html>
